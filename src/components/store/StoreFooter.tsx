@@ -164,11 +164,6 @@ export default function StoreFooter() {
             </span>
           ))}
         </div>
-        <div className="mt-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.32em] text-[#6d574e]">
-          <span>Atelier</span>
-          <span className="hidden sm:inline">...the art of giving</span>
-          <span>Port Harcourt</span>
-        </div>
       </div>
     </footer>
   );

@@ -72,21 +72,28 @@ export default function StoreHeader({
   const { cartCount, wishlistCount, setCartOpen } = useStore();
 
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
   const giftsCloseTimer = useRef<number | null>(null);
+  const lastScrollY = useRef(0);
 
-  /* Smooth, hysteresis-based scroll state — the header never changes shape or snaps. */
+  /* Premium scroll choreography: announcement folds away, the header condenses into
+     a glass bar and slides out of the way on scroll-down, then glides back on scroll-up. */
   useEffect(() => {
     let frame = 0;
     const measure = () => {
       frame = 0;
       const y = window.scrollY;
+      const delta = y - lastScrollY.current;
       setScrolled((current) => (y > 28 ? true : y < 8 ? false : current));
       if (y > 220) setGiftsOpen(false);
+      if (y > 180 && delta > 6) setHeaderHidden(true);
+      else if (delta < -6 || y <= 140) setHeaderHidden(false);
+      lastScrollY.current = y;
     };
     const onScroll = () => {
       if (frame) return;
@@ -203,6 +210,7 @@ export default function StoreHeader({
     return false;
   };
   const giftsActive = pathname.startsWith("/shop") || pathname.startsWith("/gifts") || pathname.startsWith("/wishlist");
+  const hideHeader = headerHidden && !giftsOpen && !searchOpen && !menuOpen;
 
   const needle = query.trim().toLowerCase();
   const suggestions = needle
@@ -228,7 +236,12 @@ export default function StoreHeader({
           )}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="mx-auto flex min-h-9 max-w-[1440px] items-center justify-center gap-2.5 px-4 py-1.5 text-center text-[10.5px] font-medium leading-snug tracking-[0.01em] sm:py-0 sm:text-xs">
+            <div
+              className={cn(
+                "mx-auto flex min-h-9 max-w-[1440px] items-center justify-center gap-2.5 px-4 py-1.5 text-center text-[10.5px] font-medium leading-snug tracking-[0.01em] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:py-0 sm:text-xs",
+                scrolled ? "-translate-y-2 opacity-0" : "translate-y-0 opacity-100",
+              )}
+            >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-sun" />
@@ -250,22 +263,33 @@ export default function StoreHeader({
             type="button"
             aria-label="Close gift menu"
             onClick={() => setGiftsOpen(false)}
-            className="fixed inset-0 z-40 hidden cursor-default bg-ink/20 backdrop-blur-[2px] lg:block"
+            className="animate-overlay-in fixed inset-0 z-40 hidden cursor-default bg-ink/20 backdrop-blur-[2px] lg:block"
           />
         ) : null}
 
         <header
           className={cn(
-            "relative z-50 border-b transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-out",
+            "relative z-50 border-b will-change-transform transition-[transform,background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
             scrolled
-              ? "border-line/70 bg-paper/85 shadow-[0_16px_40px_-32px_rgba(36,23,21,0.55)] backdrop-blur-xl"
+              ? "border-line/70 bg-paper/80 shadow-[0_22px_60px_-38px_rgba(36,23,21,0.65)] backdrop-blur-2xl"
               : "border-line/60 bg-paper/95",
+            hideHeader ? "-translate-y-[110%]" : "translate-y-0",
           )}
         >
-          <div className="relative mx-auto flex h-[74px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:grid lg:h-[86px] lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:px-8 xl:px-10">
+          <div
+            className={cn(
+              "relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:px-8 xl:px-10",
+              scrolled ? "h-[64px] lg:h-[74px]" : "h-[74px] lg:h-[86px]",
+            )}
+          >
             {/* Left: wordmark */}
             <Link href="/" onClick={closeAll} aria-label="Jové Atelier — home" className="flex shrink-0 items-center justify-self-start">
-              <Logo className="text-[29px] sm:text-[32px] lg:text-[36px]" />
+              <Logo
+                className={cn(
+                  "origin-left text-[29px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[32px] lg:text-[36px]",
+                  scrolled ? "scale-[0.94]" : "scale-100",
+                )}
+              />
             </Link>
 
             {/* Center: primary navigation */}
@@ -276,8 +300,10 @@ export default function StoreHeader({
                   href={link.href}
                   onClick={closeAll}
                   className={cn(
-                    "rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200",
-                    isActive(link.key) ? "bg-ink text-cream shadow-[0_10px_22px_-14px_rgba(36,23,21,0.7)]" : "text-ink-soft hover:bg-cream hover:text-ink",
+                    "relative rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isActive(link.key)
+                      ? "bg-ink text-cream shadow-[0_12px_28px_-16px_rgba(36,23,21,0.75)]"
+                      : "text-ink-soft after:pointer-events-none after:absolute after:inset-x-4 after:bottom-1 after:h-[1.5px] after:origin-center after:scale-x-0 after:rounded-full after:bg-brand/60 after:transition-transform after:duration-300 hover:-translate-y-0.5 hover:bg-cream hover:text-ink hover:after:scale-x-100",
                   )}
                 >
                   {link.label}
@@ -295,14 +321,19 @@ export default function StoreHeader({
                 aria-haspopup="true"
                 aria-controls="gifts-mega-menu"
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200",
+                  "group/gifts relative inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   giftsOpen || giftsActive
-                    ? "bg-brand text-cream shadow-[0_10px_22px_-14px_rgba(111,31,43,0.8)]"
-                    : "text-ink-soft hover:bg-cream hover:text-ink",
+                    ? "bg-brand text-cream shadow-[0_12px_28px_-16px_rgba(111,31,43,0.85)]"
+                    : "text-ink-soft after:pointer-events-none after:absolute after:inset-x-4 after:bottom-1 after:h-[1.5px] after:origin-center after:scale-x-0 after:rounded-full after:bg-brand/60 after:transition-transform after:duration-300 hover:-translate-y-0.5 hover:bg-cream hover:text-ink hover:after:scale-x-100",
                 )}
               >
                 Gifts
-                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", giftsOpen && "rotate-180")} />
+                <ChevronDown
+                  className={cn(
+                    "h-3.5 w-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    giftsOpen && "rotate-180",
+                  )}
+                />
               </button>
               {MAIN_LINKS.slice(1).map((link) => (
                 <Link
@@ -310,8 +341,10 @@ export default function StoreHeader({
                   href={link.href}
                   onClick={closeAll}
                   className={cn(
-                    "rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200",
-                    isActive(link.key) ? "bg-ink text-cream shadow-[0_10px_22px_-14px_rgba(36,23,21,0.7)]" : "text-ink-soft hover:bg-cream hover:text-ink",
+                    "relative rounded-full px-4 py-2.5 text-[13px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isActive(link.key)
+                      ? "bg-ink text-cream shadow-[0_12px_28px_-16px_rgba(36,23,21,0.75)]"
+                      : "text-ink-soft after:pointer-events-none after:absolute after:inset-x-4 after:bottom-1 after:h-[1.5px] after:origin-center after:scale-x-0 after:rounded-full after:bg-brand/60 after:transition-transform after:duration-300 hover:-translate-y-0.5 hover:bg-cream hover:text-ink hover:after:scale-x-100",
                   )}
                 >
                   {link.label}
@@ -324,10 +357,10 @@ export default function StoreHeader({
               <button
                 type="button"
                 onClick={openSearch}
-                className="hidden h-10 items-center gap-2 rounded-full bg-white/80 px-3.5 text-xs font-medium text-muted shadow-[0_8px_22px_-20px_rgba(36,23,21,0.4)] backdrop-blur transition hover:bg-white hover:text-ink lg:inline-flex"
+                className="group hidden h-10 items-center gap-2 rounded-full bg-white/80 px-3.5 text-xs font-medium text-muted shadow-[0_8px_22px_-20px_rgba(36,23,21,0.4)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-ink hover:shadow-[0_14px_30px_-18px_rgba(36,23,21,0.45)] lg:inline-flex"
                 aria-label="Search gifts"
               >
-                <Search className="h-3.5 w-3.5" />
+                <Search className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" />
                 <span className="hidden xl:inline">Search gifts</span>
                 <kbd className="ml-1 rounded-md border border-line bg-paper px-1.5 py-0.5 font-sans text-[9.5px] font-semibold text-muted">⌘K</kbd>
               </button>
@@ -335,7 +368,7 @@ export default function StoreHeader({
                 type="button"
                 onClick={openSearch}
                 aria-label="Search gifts"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-cream active:scale-95 lg:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream hover:scale-[1.04] active:scale-95 lg:hidden"
               >
                 <Search className="h-[18px] w-[18px]" />
               </button>
@@ -344,7 +377,7 @@ export default function StoreHeader({
                 href="/wishlist"
                 onClick={closeAll}
                 aria-label={`Saved gifts${wishlistCount ? ` (${wishlistCount})` : ""}`}
-                className="relative hidden h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-cream active:scale-95 sm:flex"
+                className="relative hidden h-10 w-10 items-center justify-center rounded-full text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream hover:scale-[1.04] active:scale-95 sm:flex"
               >
                 <Heart className="h-[18px] w-[18px]" />
                 {wishlistCount > 0 ? (
@@ -358,9 +391,9 @@ export default function StoreHeader({
                 type="button"
                 onClick={() => setCartOpen(true)}
                 aria-label={`Open bag (${cartCount})`}
-                className="group relative ml-0.5 inline-flex h-10 items-center gap-2 rounded-full bg-ink pl-3 pr-2.5 text-cream transition-all duration-300 hover:bg-brand hover:shadow-[0_12px_26px_-14px_rgba(111,31,43,0.9)] active:scale-95 sm:pl-3.5 sm:pr-3"
+                className="group relative ml-0.5 inline-flex h-10 items-center gap-2 rounded-full bg-ink pl-3 pr-2.5 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand hover:shadow-[0_14px_30px_-14px_rgba(111,31,43,0.95)] active:scale-95 sm:pl-3.5 sm:pr-3"
               >
-                <ShoppingBag className="h-[17px] w-[17px] transition-transform duration-300 group-hover:-rotate-6" />
+                <ShoppingBag className="h-[17px] w-[17px] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
                 <span className="hidden text-xs font-semibold sm:inline">Bag</span>
                 <span
                   className={cn(
@@ -375,7 +408,7 @@ export default function StoreHeader({
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="ml-0.5 flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-cream active:scale-95 lg:hidden"
+                className="ml-0.5 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-cream hover:scale-[1.04] active:scale-95 lg:hidden"
                 aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" />
@@ -391,7 +424,7 @@ export default function StoreHeader({
               onMouseLeave={scheduleGiftsClose}
               className="absolute left-1/2 top-full z-50 hidden w-[min(1160px,calc(100vw-24px))] -translate-x-1/2 pt-2.5 lg:block"
             >
-              <div className="animate-fade-up overflow-hidden rounded-[30px] border border-white/80 bg-white/95 shadow-[0_40px_90px_-30px_rgba(36,23,21,0.45)] backdrop-blur-2xl">
+              <div className="animate-header-menu overflow-hidden rounded-[30px] border border-white/80 bg-white/95 shadow-[0_40px_90px_-30px_rgba(36,23,21,0.45)] backdrop-blur-2xl">
                 <div className="grid gap-6 p-6 lg:grid-cols-12 lg:p-7">
                   <div className="lg:col-span-4">
                     <p className="eyebrow text-brand">Shop by category</p>
@@ -509,7 +542,7 @@ export default function StoreHeader({
         {/* ============================== SEARCH OVERLAY ============================== */}
         {searchOpen ? (
           <div
-            className="fixed inset-0 z-[80] flex items-start justify-center bg-ink/50 px-4 pt-16 backdrop-blur-md sm:pt-24"
+            className="animate-overlay-in fixed inset-0 z-[80] flex items-start justify-center bg-ink/50 px-4 pt-16 backdrop-blur-md sm:pt-24"
             role="dialog"
             aria-modal="true"
             aria-label="Search gifts"
@@ -517,7 +550,7 @@ export default function StoreHeader({
               if (event.target === event.currentTarget) setSearchOpen(false);
             }}
           >
-            <div className="animate-fade-up w-full max-w-2xl overflow-hidden rounded-[30px] border border-white/70 bg-paper/97 shadow-[0_40px_100px_-30px_rgba(36,23,21,0.55)] backdrop-blur-2xl">
+            <div className="animate-header-panel w-full max-w-2xl overflow-hidden rounded-[30px] border border-white/70 bg-paper/97 shadow-[0_40px_100px_-30px_rgba(36,23,21,0.55)] backdrop-blur-2xl">
               <form onSubmit={submitSearch} className="flex items-center gap-2.5 px-4 py-3 sm:px-5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                   <MagicalSearch className="h-[18px] w-[18px]" />
@@ -680,7 +713,7 @@ export default function StoreHeader({
         {/* ============================== MOBILE MENU ============================== */}
         {menuOpen ? (
           <div
-            className="fixed inset-0 z-[90] flex flex-col bg-paper lg:hidden"
+            className="animate-mobile-menu fixed inset-0 z-[90] flex flex-col bg-paper lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -701,7 +734,7 @@ export default function StoreHeader({
 
             <div className="flex-1 overflow-y-auto px-5 pb-28 pt-6">
               <nav aria-label="Mobile primary" className="space-y-1">
-                {[{ label: "Home", href: "/", key: "home" }, { label: "Gifts", href: "/shop", key: "gifts" }, ...MAIN_LINKS.slice(1)].map((link) => {
+                {[{ label: "Home", href: "/", key: "home" }, { label: "Gifts", href: "/shop", key: "gifts" }, ...MAIN_LINKS.slice(1)].map((link, index) => {
                   const active =
                     (link.key === "home" && pathname === "/") ||
                     (link.key === "gifts" && giftsActive) ||
@@ -713,8 +746,9 @@ export default function StoreHeader({
                       key={link.label}
                       href={link.href}
                       onClick={closeAll}
+                      style={{ animationDelay: `${80 + index * 45}ms` }}
                       className={cn(
-                        "flex items-center justify-between border-b border-line/80 py-3.5 font-display text-[28px] font-bold tracking-[-0.04em] transition",
+                        "animate-nav-item flex items-center justify-between border-b border-line/80 py-3.5 font-display text-[28px] font-bold tracking-[-0.04em] transition",
                         active ? "text-brand" : "text-ink",
                       )}
                     >
