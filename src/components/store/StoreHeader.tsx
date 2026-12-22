@@ -72,6 +72,7 @@ export default function StoreHeader({
   const { cartCount, wishlistCount, setCartOpen } = useStore();
 
   const [scrolled, setScrolled] = useState(false);
+  const [announcementHidden, setAnnouncementHidden] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
@@ -86,7 +87,10 @@ export default function StoreHeader({
     const measure = () => {
       frame = 0;
       const y = window.scrollY;
-      setScrolled(y > 20);
+      // Two-stage scroll: announcement folds away first, then the full-width header
+      // glides smoothly into the compact floating glass capsule.
+      setAnnouncementHidden((current) => (y > 12 ? true : y < 4 ? false : current));
+      setScrolled((current) => (y > 64 ? true : y < 24 ? false : current));
       if (y > 140) setGiftsOpen(false);
     };
     const onScroll = () => {
@@ -223,9 +227,10 @@ export default function StoreHeader({
       <div className="sticky top-0 z-[70]">
         {/* Announcement bar — folds away smoothly once you scroll */}
         <div
+          style={{ transitionDelay: announcementHidden ? "0ms" : "120ms" }}
           className={cn(
             "overflow-hidden bg-brand text-cream transition-[max-height,opacity] duration-500 ease-out",
-            scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
+            announcementHidden ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
           )}
         >
           <div className="min-h-0 overflow-hidden">
@@ -261,7 +266,7 @@ export default function StoreHeader({
               "relative z-50 mx-auto flex items-center justify-between border transition-all duration-500 ease-out lg:grid lg:grid-cols-[auto_1fr_auto]",
               scrolled
                 ? "h-[62px] max-w-[1280px] rounded-full border-white/70 bg-white/75 px-3 shadow-[0_20px_50px_-24px_rgba(36,23,21,0.45)] backdrop-blur-2xl lg:gap-4 lg:px-4"
-                : "h-[74px] max-w-[1440px] rounded-none border-transparent border-b-line/70 bg-paper/95 px-4 backdrop-blur-xl sm:px-6 lg:h-[86px] lg:gap-6 lg:px-8 xl:px-10",
+                : "h-[74px] max-w-[100vw] rounded-none border-transparent border-b-line/70 bg-paper/95 px-4 backdrop-blur-xl sm:px-6 lg:h-[86px] lg:gap-6 lg:px-8 xl:px-10",
             )}
           >
             {/* Left: wordmark */}
