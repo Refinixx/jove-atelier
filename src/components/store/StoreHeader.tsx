@@ -72,28 +72,22 @@ export default function StoreHeader({
   const { cartCount, wishlistCount, setCartOpen } = useStore();
 
   const [scrolled, setScrolled] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
   const giftsCloseTimer = useRef<number | null>(null);
-  const lastScrollY = useRef(0);
 
-  /* Premium scroll choreography: announcement folds away, the header condenses into
-     a glass bar and slides out of the way on scroll-down, then glides back on scroll-up. */
+  /* Scroll: announcement folds away and the header condenses into the same compact
+     floating glass capsule motion used on Footier, while keeping Jove's own placements. */
   useEffect(() => {
     let frame = 0;
     const measure = () => {
       frame = 0;
       const y = window.scrollY;
-      const delta = y - lastScrollY.current;
-      setScrolled((current) => (y > 28 ? true : y < 8 ? false : current));
-      if (y > 220) setGiftsOpen(false);
-      if (y > 180 && delta > 6) setHeaderHidden(true);
-      else if (delta < -6 || y <= 140) setHeaderHidden(false);
-      lastScrollY.current = y;
+      setScrolled(y > 20);
+      if (y > 140) setGiftsOpen(false);
     };
     const onScroll = () => {
       if (frame) return;
@@ -210,7 +204,6 @@ export default function StoreHeader({
     return false;
   };
   const giftsActive = pathname.startsWith("/shop") || pathname.startsWith("/gifts") || pathname.startsWith("/wishlist");
-  const hideHeader = headerHidden && !giftsOpen && !searchOpen && !menuOpen;
 
   const needle = query.trim().toLowerCase();
   const suggestions = needle
@@ -231,17 +224,12 @@ export default function StoreHeader({
         {/* Announcement bar — folds away smoothly once you scroll */}
         <div
           className={cn(
-            "grid overflow-hidden bg-brand text-cream transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100",
+            "overflow-hidden bg-brand text-cream transition-[max-height,opacity] duration-500 ease-out",
+            scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
           )}
         >
           <div className="min-h-0 overflow-hidden">
-            <div
-              className={cn(
-                "mx-auto flex min-h-9 max-w-[1440px] items-center justify-center gap-2.5 px-4 py-1.5 text-center text-[10.5px] font-medium leading-snug tracking-[0.01em] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:py-0 sm:text-xs",
-                scrolled ? "-translate-y-2 opacity-0" : "translate-y-0 opacity-100",
-              )}
-            >
+            <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-center gap-2.5 px-4 text-center text-[10.5px] font-medium leading-snug tracking-[0.01em] sm:text-xs">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-sun" />
@@ -267,19 +255,13 @@ export default function StoreHeader({
           />
         ) : null}
 
-        <header
-          className={cn(
-            "relative z-50 border-b will-change-transform transition-[transform,background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled
-              ? "border-line/70 bg-paper/80 shadow-[0_22px_60px_-38px_rgba(36,23,21,0.65)] backdrop-blur-2xl"
-              : "border-line/60 bg-paper/95",
-            hideHeader ? "-translate-y-[110%]" : "translate-y-0",
-          )}
-        >
+        <header className={cn("relative z-50 transition-[padding] duration-500 ease-out", scrolled ? "px-3 pt-2.5 sm:px-5 lg:px-8" : "px-0")}>
           <div
             className={cn(
-              "relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:px-8 xl:px-10",
-              scrolled ? "h-[64px] lg:h-[74px]" : "h-[74px] lg:h-[86px]",
+              "relative z-50 mx-auto flex items-center justify-between border transition-all duration-500 ease-out lg:grid lg:grid-cols-[auto_1fr_auto]",
+              scrolled
+                ? "h-[62px] max-w-[1280px] rounded-full border-white/70 bg-white/75 px-3 shadow-[0_20px_50px_-24px_rgba(36,23,21,0.45)] backdrop-blur-2xl lg:gap-4 lg:px-4"
+                : "h-[74px] max-w-[1440px] rounded-none border-transparent border-b-line/70 bg-paper/95 px-4 backdrop-blur-xl sm:px-6 lg:h-[86px] lg:gap-6 lg:px-8 xl:px-10",
             )}
           >
             {/* Left: wordmark */}

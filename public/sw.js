@@ -1,5 +1,5 @@
 /* JovAc Atelier service worker — installable app shell, offline pages, auto-update + notifications. */
-const CACHE_VERSION = "jove-uihuksnims";
+const CACHE_VERSION = "jove-6pssh41ncj";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const RSC_CACHE = `${CACHE_VERSION}-rsc`;
