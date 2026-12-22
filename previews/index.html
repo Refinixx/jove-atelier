@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jové Atelier &lt;em&gt;— luxury gifting, previewed.&lt;/em&gt;</title>
+<link rel="icon" href="assets/icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#241715; --soft:#6b5850; --line:#e9dfd2; --bg:#fbf8f3; --accent:#6f1f2b; --accent2:#e8ca8c; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:28px 28px 26px; position:relative; overflow:hidden; }
+  header::before { content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg,var(--accent) 0%,var(--accent) 72%,var(--accent2) 72%,var(--accent2) 100%); }
+  .inner { max-width:1480px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:22px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand img { height:42px; width:auto; display:block; }
+  .brand .name { font-family:"Playfair Display", Georgia, serif; font-size:26px; font-weight:600; letter-spacing:-.02em; }
+  h1 { margin:18px 0 8px; font-family:"Playfair Display", Georgia, serif; font-size:clamp(30px, 3.2vw, 42px); font-weight:600; letter-spacing:-.025em; line-height:1.04; }
+  h1 em { color:var(--accent); font-style:italic; }
+  header p { margin:0; max-width:720px; color:var(--soft); font-size:13.5px; line-height:1.68; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; }
+  .stat { border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:8px 13px; font-size:10.5px; font-weight:800; color:var(--accent); letter-spacing:.03em; }
+  main { max-width:1480px; margin:0 auto; padding:28px 28px 64px; }
+  .extras { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+  .btn { display:inline-flex; align-items:center; gap:7px; border-radius:999px; background:var(--accent); color:#fff; padding:11px 18px; font-size:11.5px; font-weight:800; text-decoration:none; border:1px solid var(--accent); }
+  .btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+  .group { margin-top:34px; }
+  .group h2 { margin:0 0 15px; font-size:16px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:9px; }
+  .group h2 span { font-size:10px; font-weight:800; color:var(--accent); background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 9px; }
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:11px; box-shadow:0 24px 48px -38px rgba(20,20,43,.35); transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 30px 56px -38px rgba(20,20,43,.45); }
+  .shot { display:block; border-radius:15px; border:1px solid var(--line); overflow:hidden; background:var(--bg); }
+  .shot img { display:block; width:100%; height:auto; max-height:560px; object-fit:cover; object-position:top center; }
+  .cap { display:flex; flex-direction:column; gap:2px; padding:11px 4px 3px; }
+  .cap strong { font-size:12.5px; font-weight:800; }
+  .cap span { font-size:9.5px; font-weight:600; color:var(--soft); overflow-wrap:anywhere; }
+  footer { margin-top:48px; padding:28px; background:var(--ink); color:rgba(255,255,255,.62); font-size:11.5px; line-height:1.7; }
+  footer .foot { max-width:1480px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; align-items:center; }
+  footer strong { color:#fff; }
+  @media (max-width:640px) { header { padding:22px 18px 20px; } main { padding:20px 16px 48px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div>
+      <div class="brand"></div>
+      <h1>Jové Atelier <em>— luxury gifting, previewed.</em></h1>
+      <p>Jové Atelier is an independent luxury gifting atelier — burgundy and cream editorial design, curated gift boxes, build-a-box, corporate gifting, and its own installable PWA with offline support and automatic updates.</p>
+    </div>
+    <div class="stats">
+      <span class="stat">Standalone site</span>
+      <span class="stat">Installable PWA</span>
+      <span class="stat">Offline preview</span>
+    </div>
+  </div>
+</header>
+<main>
+
+    <section class="group">
+      <h2>Installable PWA — download &amp; install page <span>2</span></h2>
+      <div class="grid">
+      <article class="card">
+        <a class="shot" href="./download-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./download-desktop.png" alt="Jové Atelier PWA download page" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Jové Atelier PWA download page</strong><span>./download-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./download-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./download-mobile.png" alt="Jové Atelier PWA download page — mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Jové Atelier PWA download page — mobile</strong><span>./download-mobile.png</span></div>
+      </article>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Boutique storefront <span>19</span></h2>
+      <div class="grid">
+      <article class="card">
+        <a class="shot" href="./home-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./home-desktop.png" alt="Home Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Home Desktop</strong><span>./home-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./home-top.png" target="_blank" rel="noreferrer">
+          <img src="./home-top.png" alt="Home Top" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Home Top</strong><span>./home-top.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./home-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./home-mobile.png" alt="Home Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Home Mobile</strong><span>./home-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./home-mobile-full.png" target="_blank" rel="noreferrer">
+          <img src="./home-mobile-full.png" alt="Home Mobile Full" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Home Mobile Full</strong><span>./home-mobile-full.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./home-top-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./home-top-mobile.png" alt="Home Top Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Home Top Mobile</strong><span>./home-top-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./shop-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./shop-desktop.png" alt="Shop Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Shop Desktop</strong><span>./shop-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./shop-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./shop-mobile.png" alt="Shop Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Shop Mobile</strong><span>./shop-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./product-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./product-desktop.png" alt="Product Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Product Desktop</strong><span>./product-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./product-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./product-mobile.png" alt="Product Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Product Mobile</strong><span>./product-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./about-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./about-desktop.png" alt="About Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>About Desktop</strong><span>./about-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./about-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./about-mobile.png" alt="About Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>About Mobile</strong><span>./about-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./contact-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./contact-desktop.png" alt="Contact Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Contact Desktop</strong><span>./contact-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./contact-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./contact-mobile.png" alt="Contact Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Contact Mobile</strong><span>./contact-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./corporate-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./corporate-desktop.png" alt="Corporate Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Corporate Desktop</strong><span>./corporate-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./corporate-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./corporate-mobile.png" alt="Corporate Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Corporate Mobile</strong><span>./corporate-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./faq-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./faq-desktop.png" alt="Faq Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Faq Desktop</strong><span>./faq-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./faq-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./faq-mobile.png" alt="Faq Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Faq Mobile</strong><span>./faq-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./reviews-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./reviews-desktop.png" alt="Reviews Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Reviews Desktop</strong><span>./reviews-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./reviews-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./reviews-mobile.png" alt="Reviews Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Reviews Mobile</strong><span>./reviews-mobile.png</span></div>
+      </article>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Build a box &amp; gift calculator <span>7</span></h2>
+      <div class="grid">
+      <article class="card">
+        <a class="shot" href="./builder-desktop.png" target="_blank" rel="noreferrer">
+          <img src="./builder-desktop.png" alt="Builder Desktop" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Builder Desktop</strong><span>./builder-desktop.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./builder-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./builder-mobile.png" alt="Builder Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Builder Mobile</strong><span>./builder-mobile.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./builder-cards.png" target="_blank" rel="noreferrer">
+          <img src="./builder-cards.png" alt="Builder Cards" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Builder Cards</strong><span>./builder-cards.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./builder-custom.png" target="_blank" rel="noreferrer">
+          <img src="./builder-custom.png" alt="Builder Custom" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Builder Custom</strong><span>./builder-custom.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./gift-calculator.png" target="_blank" rel="noreferrer">
+          <img src="./gift-calculator.png" alt="Gift Calculator" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Gift Calculator</strong><span>./gift-calculator.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./gift-calculator-custom.png" target="_blank" rel="noreferrer">
+          <img src="./gift-calculator-custom.png" alt="Gift Calculator Custom" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Gift Calculator Custom</strong><span>./gift-calculator-custom.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./gift-calculator-mobile.png" target="_blank" rel="noreferrer">
+          <img src="./gift-calculator-mobile.png" alt="Gift Calculator Mobile" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Gift Calculator Mobile</strong><span>./gift-calculator-mobile.png</span></div>
+      </article>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Admin &amp; email studio <span>3</span></h2>
+      <div class="grid">
+      <article class="card">
+        <a class="shot" href="./admin-email-preview-clean.png" target="_blank" rel="noreferrer">
+          <img src="./admin-email-preview-clean.png" alt="Admin Email Preview Clean" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Admin Email Preview Clean</strong><span>./admin-email-preview-clean.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./admin-emails.png" target="_blank" rel="noreferrer">
+          <img src="./admin-emails.png" alt="Admin Emails" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Admin Emails</strong><span>./admin-emails.png</span></div>
+      </article>
+      <article class="card">
+        <a class="shot" href="./admin-login.png" target="_blank" rel="noreferrer">
+          <img src="./admin-login.png" alt="Admin Login" loading="lazy" />
+        </a>
+        <div class="cap"><strong>Admin Login</strong><span>./admin-login.png</span></div>
+      </article>
+      </div>
+    </section>
+</main>
+<footer><div class="foot"><span><strong>Jové Atelier</strong> · joveatelier.com · standalone PWA · automatic service-worker updates</span><span>Open any card to view the full screenshot.</span></div></footer>
+</body>
+</html>

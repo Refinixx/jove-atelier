@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# local data
+/data/
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+.env*.local
+
+# working assets (the published preview pack in /previews is tracked)
+/candidates*/
+/candidates*.json
